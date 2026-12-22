@@ -18,6 +18,7 @@
 - [Troubleshooting](#troubleshooting)
 - [Development](#development)
 - [How it works](#how-it-works)
+- [Bug reports and contact](#bug-reports-and-contact)
 - [Privacy](#privacy)
 - [Credits and license](#credits-and-license)
 
@@ -211,6 +212,15 @@ See [docs/FEATURES.md](docs/FEATURES.md) for a detailed description of every fea
    - **WebGPU:** the frame is copied to a texture and run through the [anime4k-webgpu](https://github.com/Anime4KWebBoost/Anime4K-WebGPU) compute pipelines.
    - **WebGL2:** the upstream mpv `.glsl` hook shaders are parsed (`//!HOOK`, `//!BIND`, `//!SAVE`, `//!WHEN` …) and run as fragment passes. Textures are reused by lifetime.
 4. The result is drawn into the canvas at the output size. The renderer (about 4 MB, mostly shader weights) is loaded only the first time you turn upscaling on.
+
+## Bug reports and contact
+Found a bug or a site where CrispView doesn't work? [Open an issue](https://github.com/jpmb0816/crispview/issues/new). Please include:
+- The site URL (or the player it uses) and what you expected to happen.
+- Your Chrome version (`chrome://version`), OS and GPU.
+- The mode and settings you used, and the renderer and fps shown in the popup.
+- A screenshot or short recording, if it helps.
+
+Questions and feature ideas are welcome as issues too.
 
 ## Privacy
 Everything runs locally. There are no servers, no analytics and no data collection. Settings are stored with `chrome.storage.sync`. See [docs/PRIVACY.md](docs/PRIVACY.md).
