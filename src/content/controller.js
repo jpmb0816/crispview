@@ -286,7 +286,7 @@ export class VideoController {
   syncButton() {
     const b = this.button;
     if (!b) return;
-    const label = { on: 'Anime4K: on (click to turn off)', starting: 'Anime4K: starting…', error: `Anime4K: ${this.error}`, off: 'Anime4K: off (click to upscale)' }[this.state];
+    const label = { on: 'CrispView: on (click to turn off)', starting: 'CrispView: starting…', error: `CrispView: ${this.error}`, off: 'CrispView: off (click to upscale)' }[this.state];
     b.dataset.state = this.state;
     b.setAttribute('aria-pressed', String(this.state === STATE.ON));
     b.setAttribute('aria-label', label);

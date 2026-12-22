@@ -1,5 +1,5 @@
 {
-  "name": "anime4k-upscale",
+  "name": "crispview",
   "version": "0.3.0",
   "scripts": {
     "build": "node build.mjs",
@@ -18,6 +18,6 @@
   "private": true,
   "repository": {
     "type": "git",
-    "url": "https://github.com/jpmb0816/anime4k-upscale.git"
+    "url": "https://github.com/jpmb0816/crispview.git"
   }
 }

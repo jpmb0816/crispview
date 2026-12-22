@@ -1,18 +1,18 @@
 # Chrome Web Store listing
 
 ## Package
-- `npm run package` builds `dist/` and writes `release/anime4k-upscale-<version>.zip`. Upload that zip.
+- `npm run package` builds `dist/` and writes `release/crispview-<version>.zip`. Upload that zip.
 - Before uploading:
   - Bump `version` in `src/manifest.json`.
   - Make sure no debug code or test flags are in `src/`.
 
 ## Listing text
-**Name:** Anime4K Upscale
+**Name:** CrispView
 
-**Summary (max 132 chars):** Real-time Anime4K upscaling for anime videos on any website. Runs on your GPU, with no uploads or tracking.
+**Summary (max 132 chars):** Sharper video on any website: real-time GPU upscaling, powered by Anime4K. Runs locally, with no uploads or tracking.
 
 **Description:**
-> Make anime look sharper on any streaming site. Anime4K Upscale runs the open-source Anime4K neural upscaler on your own GPU, in real time, while the video plays.
+> Make videos look sharper on any site. CrispView runs the open-source Anime4K neural upscaler (by bloc97) on your own GPU, in real time, while the video plays. It works best on anime, cartoons and other line art.
 >
 > - One click: a ✦ button appears in the video player, or use the popup or Alt+Shift+U.
 > - Modes A, B, C, A+A, B+B, C+A and Fast, for clean, blurry, noisy or low-end setups.

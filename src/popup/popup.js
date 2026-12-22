@@ -110,7 +110,7 @@ function AboutView() {
     Row({ title: 'WebGL2 (fallback)', desc: gl2 ? 'Available' : 'Not available.', control: Badge(gl2 ? 'OK' : 'Missing', gl2 ? 'ok' : 'danger') }),
     Row({ title: 'Version', control: el('span', { class: 'muted', text: chrome.runtime.getManifest().version }) }),
     el('p', { class: 'muted small', text: 'Click ✦ in the video player, or use the switches on the Videos tab. Cross-origin videos served without CORS cannot be upscaled by the browser.' }),
-    el('p', { class: 'muted small', text: 'Anime4K by bloc97 · anime4k-webgpu by Anime4KWebBoost · Icons by Lucide (all open source).' }),
+    el('p', { class: 'muted small', text: 'Powered by Anime4K by bloc97 (MIT) · anime4k-webgpu by Anime4KWebBoost (MIT) · Icons by Lucide (ISC).' }),
   ]);
 }
 
@@ -148,7 +148,7 @@ async function refresh(force = false) {
     { id: 'about', label: 'About', icon: 'info', render: AboutView },
   ] });
   document.getElementById('app').replaceChildren(
-    el('header', { class: 'header' }, [el('div', { class: 'logo' }, icon('sparkles', { size: 18 })), el('h1', { text: 'Anime4K Upscale' })]),
+    el('header', { class: 'header' }, [el('div', { class: 'logo' }, icon('sparkles', { size: 18 })), el('h1', { text: 'CrispView' })]),
     tabs.root,
   );
   let t = 0;

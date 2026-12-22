@@ -164,5 +164,5 @@ Build with `npm run build`, then load `dist/` in `chrome://extensions` → Devel
 - The canvas is clipped (`clip-path: inset`) right of a divider that follows the mouse, with "Original | Anime4K" labels (`.a4k-split`).
 
 ### Store packaging
-- `npm run package` writes `release/anime4k-upscale-<version>.zip` using `tools/zip.mjs`, a dependency-free deflate zip writer (GNU tar can't write zip files).
+- `npm run package` writes `release/crispview-<version>.zip` using `tools/zip.mjs`, a dependency-free deflate zip writer (GNU tar can't write zip files).
 - Listing text and permission justifications: `docs/STORE.md`. Privacy policy: `docs/PRIVACY.md`.

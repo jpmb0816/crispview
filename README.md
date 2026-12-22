@@ -1,6 +1,8 @@
-# Anime4K Upscale
+# CrispView
 
-A Chrome extension that runs the [Anime4K](https://github.com/bloc97/Anime4K) neural upscaler on any `<video>`, in real time, on your own GPU. Click ✦ in the player and the picture becomes sharper and cleaner. Nothing is uploaded and nothing is tracked.
+**Sharper video on any website.** CrispView is a Chrome extension that upscales any `<video>` in real time on your own GPU. Click ✦ in the player and the picture becomes sharper and cleaner. Nothing is uploaded and nothing is tracked.
+
+> **Powered by [Anime4K](https://github.com/bloc97/Anime4K)** by bloc97 (MIT), the open-source neural upscaler, and its WebGPU port [anime4k-webgpu](https://github.com/Anime4KWebBoost/Anime4K-WebGPU). It works best on anime, cartoons and other line art; see [Scope and limitations](#scope-and-limitations).
 
 ![Bicubic vs Anime4K](docs/images/compare-anime.png)
 <sub>Left: bicubic 2× (what the browser normally does). Right: Anime4K mode A 2×. Source: a 720p JPEG of <a href="https://commons.wikimedia.org/wiki/File:Wikipe-tan_full_length.png">Wikipe-tan</a> by Kasuga (CC BY-SA 3.0).</sub>
@@ -58,8 +60,8 @@ The extension isn't in the Chrome Web Store yet. Load it unpacked:
 1. Install [Node.js](https://nodejs.org) 18 or newer.
 2. In a terminal:
    ```bash
-   git clone https://github.com/jpmb0816/anime4k-upscale.git
-   cd anime4k-upscale
+   git clone https://github.com/jpmb0816/crispview.git
+   cd crispview
    npm install
    npm run build
    ```
@@ -148,7 +150,7 @@ All modes start with Anime4K's Clamp Highlights pass, which prevents bright ring
 npm install
 npm run build      # bundle src/ into dist/
 npm run watch      # rebuild on change
-npm run package    # dist/ → release/anime4k-upscale-<version>.zip (Chrome Web Store upload)
+npm run package    # dist/ → release/crispview-<version>.zip (Chrome Web Store upload)
 ```
 **Project layout:**
 ```

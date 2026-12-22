@@ -22,7 +22,7 @@ if (process.argv.includes('--zip')) {
   const { zipDir } = await import('./tools/zip.mjs');
   const { version } = JSON.parse(readFileSync('dist/manifest.json', 'utf8'));
   mkdirSync('release', { recursive: true });
-  const out = `release/anime4k-upscale-${version}.zip`;
+  const out = `release/crispview-${version}.zip`;
   zipDir('dist', out);
   console.log(`packaged ${out}`);
 }

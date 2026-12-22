@@ -1,8 +1,8 @@
-# Privacy policy: Anime4K Upscale
+# Privacy policy: CrispView
 
 _Last updated: 2026-12-23_
 
-Anime4K Upscale processes video frames **only on your own device**, using your GPU (WebGPU or WebGL2).
+CrispView processes video frames **only on your own device**, using your GPU (WebGPU or WebGL2).
 
 - **No data collection.** The extension does not collect, store, sell or send any personal data, browsing history or video content. It has no analytics and no remote servers.
 - **Local settings only.** Your preferences are saved with `chrome.storage.sync`: the upscale mode, renderer, output size, the switches, and the list of sites where you turned on auto-upscale. If you are signed in to Chrome, Chrome may sync these settings between your browsers. The extension's developer never receives them.
