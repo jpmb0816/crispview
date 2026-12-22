@@ -25,6 +25,9 @@
 ## Comparison
 | Bicubic 2× (left) vs Anime4K A 2× (right) |
 |---|
+| ![](docs/images/compare-ep02.png)<br><sub>Character close-up: [Pepper&Carrot](https://www.peppercarrot.com) ep. 2 by David Revoy, CC BY 4.0 |
+| ![](docs/images/compare-ep03.png)<br><sub>Busy market scene: [Pepper&Carrot](https://www.peppercarrot.com) ep. 3 by David Revoy, CC BY 4.0 |
+| ![](docs/images/compare-ep04.png)<br><sub>Dark night scene: [Pepper&Carrot](https://www.peppercarrot.com) ep. 4 by David Revoy, CC BY 4.0 |
 | ![](docs/images/compare-anime.png)<br><sub>Anime-style cel art: [Wikipe-tan](https://commons.wikimedia.org/wiki/File:Wikipe-tan_full_length.png) by Kasuga, CC BY-SA 3.0 (scaled to 720p and JPEG-compressed to look like a stream)</sub> |
 | ![](docs/images/compare-1.png)<br><sub>Painted comic art: [Pepper&Carrot](https://www.peppercarrot.com) ep. 1 by David Revoy, CC BY 4.0</sub> |
 | ![](docs/images/compare-2.png)<br><sub>Pepper&Carrot ep. 1 by David Revoy, CC BY 4.0</sub> |
@@ -214,7 +217,11 @@ See [docs/FEATURES.md](docs/FEATURES.md) for a detailed description of every fea
 4. The result is drawn into the canvas at the output size. The renderer (about 4 MB, mostly shader weights) is loaded only the first time you turn upscaling on.
 
 ## Bug reports and contact
-Found a bug or a site where CrispView doesn't work? [Open an issue](https://github.com/jpmb0816/crispview/issues/new). Please include:
+Found a bug? [Open an issue](https://github.com/jpmb0816/crispview/issues/new).
+
+**Site not supported?** If a site has no ✦ button, shows a black or frozen picture, or the popup says the video can't be read, please report it with the site name in the title (for example "Site not supported: example.com"). Each report helps add support for more players.
+
+Please include:
 - The site URL (or the player it uses) and what you expected to happen.
 - Your Chrome version (`chrome://version`), OS and GPU.
 - The mode and settings you used, and the renderer and fps shown in the popup.
