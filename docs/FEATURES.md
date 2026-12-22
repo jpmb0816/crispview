@@ -165,4 +165,5 @@ Build with `npm run build`, then load `dist/` in `chrome://extensions` → Devel
 
 ### Store packaging
 - `npm run package` writes `release/crispview-<version>.zip` using `tools/zip.mjs`, a dependency-free deflate zip writer (GNU tar can't write zip files).
+- Releases: tag `v<version>` and attach the zip to a GitHub release (`gh release create`). Unzip and Load unpacked to install without building.
 - Listing text and permission justifications: `docs/STORE.md`. Privacy policy: `docs/PRIVACY.md`.

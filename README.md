@@ -55,8 +55,13 @@ Make your own comparison from any video (needs ffmpeg with libplacebo and a Vulk
 | ![](docs/images/popup-videos.png) | ![](docs/images/popup-settings.png) |
 
 ## Install
-The extension isn't in the Chrome Web Store yet. Load it unpacked:
+The extension isn't in the Chrome Web Store yet. Load it unpacked.
 
+**From a release (no build needed):**
+1. Download `crispview-<version>.zip` from [Releases](https://github.com/jpmb0816/crispview/releases/latest) and unzip it to a folder you'll keep.
+2. Open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and select that folder.
+
+**From source:**
 1. Install [Node.js](https://nodejs.org) 18 or newer.
 2. In a terminal:
    ```bash
@@ -71,7 +76,7 @@ The extension isn't in the Chrome Web Store yet. Load it unpacked:
 
 **Requirements:** Chrome 121 or newer (or Edge and other Chromium browsers), with hardware acceleration on (Settings → System → *Use graphics acceleration when available*). A dedicated GPU is recommended for modes A to C+A; integrated GPUs should use **Fast**.
 
-**Update:** run `git pull`, then `npm run build`, then click ↻ on the extension card in `chrome://extensions`. Already-open tabs need a reload.
+**Update:** from a release, unzip the new version over the old folder; from source, run `git pull`, then `npm run build`, then click ↻ on the extension card in `chrome://extensions`. Already-open tabs need a reload.
 
 ## How to use
 1. Play a video on any site.
