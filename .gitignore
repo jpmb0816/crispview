@@ -1,0 +1,16 @@
+node_modules/
+dist/
+release/
+out/
+sample/
+test/shots/
+.profile/
+research/
+shaders/mode*.glsl
+# Local working notes (not part of the public project)
+CLAUDE.md
+HANDOFF.md
+PROGRESS.md
+*.mp4
+*.mkv
+.env*

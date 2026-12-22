@@ -1,0 +1,23 @@
+{
+  "name": "anime4k-upscale",
+  "version": "0.3.0",
+  "scripts": {
+    "build": "node build.mjs",
+    "watch": "node build.mjs --watch",
+    "test": "node tools/test-extension.cjs",
+    "icons": "node tools/make-icons.cjs",
+    "package": "node build.mjs --zip"
+  },
+  "author": "jpmb0816",
+  "license": "MIT",
+  "description": "Chrome extension: real-time Anime4K upscaling for any website video",
+  "devDependencies": {
+    "anime4k-webgpu": "^1.0.0",
+    "esbuild": "^0.28.2"
+  },
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jpmb0816/anime4k-upscale.git"
+  }
+}

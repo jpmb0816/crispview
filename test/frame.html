@@ -1,0 +1,8 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>A4K iframe test</title>
+<style>body{background:#111;color:#eee;font:14px sans-serif;margin:20px}</style></head>
+<body>
+<h3>Cross-origin iframe without allow="fullscreen"</h3>
+<iframe id="f" width="1000" height="640" style="border:0"></iframe>
+<script>document.getElementById('f').src = `http://localhost:${location.port}/`;</script>
+</body></html>

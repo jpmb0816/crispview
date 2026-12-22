@@ -1,0 +1,116 @@
+/* Injected into every page: keep selectors prefixed with a4k- to avoid clashes. */
+.a4k-canvas {
+  position: absolute !important;
+  pointer-events: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+
+.a4k-btn[data-a4k] {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  min-width: 36px;
+  opacity: 0.9;
+  transition: color 0.15s, opacity 0.15s, filter 0.15s;
+}
+.a4k-btn[data-a4k]:hover { opacity: 1; }
+.a4k-btn[data-a4k] .a4k-icon { width: 22px; height: 22px; flex: none; pointer-events: none; }
+.a4k-btn[data-a4k][data-state='on'] { color: #a78bfa !important; filter: drop-shadow(0 0 4px #a78bfaaa); }
+.a4k-btn[data-a4k][data-state='error'] { color: #f87171 !important; }
+.a4k-btn[data-a4k][data-state='starting'] .a4k-icon { animation: a4k-pulse 0.9s ease-in-out infinite; }
+@keyframes a4k-pulse { 50% { opacity: 0.35; } }
+
+video.a4k-locate { outline: 3px solid #a78bfa !important; outline-offset: -3px; }
+
+/* Floating toolbar (native controls / unknown players): shown on mouse activity. */
+.a4k-float[data-a4k-ui] {
+  position: absolute !important;
+  z-index: 2147483646;
+  display: flex !important;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 10px;
+  color: #fff;
+  background: rgba(15, 16, 20, 0.6);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.a4k-float[data-a4k-ui] .a4k-btn[data-a4k] { width: 36px; height: 36px; min-width: 0; border-radius: 8px; }
+.a4k-float[data-a4k-ui] .a4k-btn[data-a4k]:hover { background: rgba(255, 255, 255, 0.12); }
+.a4k-float[data-a4k-ui].a4k-visible,
+.a4k-float[data-a4k-ui]:hover,
+.a4k-float[data-a4k-ui]:focus-within,
+.a4k-float[data-a4k-ui]:has([data-state='error']) { opacity: 1; }
+
+/* Video's parent fullscreened by our fullscreen button (controller.toggleFullscreen). */
+.a4k-fs { background: #000 !important; }
+.a4k-fs > video {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important; height: 100% !important;
+  max-width: none !important; max-height: none !important;
+  margin: 0 !important;
+  object-fit: contain !important;
+}
+.a4k-fs > :not(video):not(.a4k-canvas):not([data-a4k-ui]) { display: none !important; }
+
+/* Canvas fade for native-controls videos while the mouse moves (controller.attachHover). */
+.a4k-canvas { transition: opacity 0.2s !important; }
+.a4k-canvas.a4k-peek { opacity: 0 !important; }
+
+/* Top layer (Popover API) while the bare <video> is fullscreen (controller.syncTopLayer). */
+.a4k-top[popover] {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important; height: 100vh !important;
+  margin: 0 !important; padding: 0 !important; border: 0 !important;
+  background: transparent !important;
+  overflow: visible !important;
+  object-fit: contain !important;
+  transform: none !important;
+}
+
+/* Element stretched over its frame's viewport while an ancestor page fullscreens the frame (fullscreen.js). */
+.a4k-pfs {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important; height: 100vh !important;
+  max-width: none !important; max-height: none !important;
+  margin: 0 !important; border: 0 !important;
+  transform: none !important;
+  z-index: 2147483647 !important;
+  background: #000 !important;
+}
+.a4k-pfs-root, .a4k-pfs-root > body { overflow: hidden !important; }
+
+/* A/B compare divider (controller.syncCompare). */
+.a4k-split[data-a4k-ui] {
+  position: absolute !important;
+  width: 2px !important;
+  margin-left: -1px;
+  background: #a78bfa !important;
+  box-shadow: 0 0 6px #0008;
+  pointer-events: none !important;
+  z-index: 2147483645;
+}
+.a4k-split[data-a4k-ui] > span {
+  position: absolute;
+  top: 8px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font: 600 11px/1.4 system-ui, sans-serif;
+  color: #fff;
+  background: rgba(15, 16, 20, 0.7);
+  white-space: nowrap;
+}
+.a4k-split[data-a4k-ui] > span:first-child { right: 8px; }
+.a4k-split[data-a4k-ui] > span:last-child { left: 8px; }
