@@ -59,9 +59,23 @@ Make your own comparison from any video (needs ffmpeg with libplacebo and a Vulk
 | ![](docs/images/popup-videos.png) | ![](docs/images/popup-settings.png) |
 
 ## Install
-The extension isn't in the Chrome Web Store yet. Load it unpacked.
+The extension isn't in the Chrome Web Store yet, so Chrome loads it as an "unpacked" extension from a folder on your PC.
 
-**From a release (no build needed):**
+**Windows installer (recommended):**
+1. Download `CrispView-Setup-<version>.zip` from [Releases](https://github.com/jpmb0816/crispview/releases/latest).
+2. Right-click it → **Extract All**, then open the extracted folder and double-click **Install CrispView.cmd**. If Windows shows a SmartScreen warning, click **More info → Run anyway**. Admin rights aren't needed.
+3. Pick **Install**. The installer copies the extension to `%LOCALAPPDATA%\Programs\CrispView\extension`, copies that path to your clipboard, and offers to open `chrome://extensions`.
+4. In Chrome, turn on **Developer mode** (top right) and click **Load unpacked**.
+5. In the folder picker, click the address bar, paste the path with Ctrl+V, press Enter, then click **Select Folder**.
+6. Pin CrispView (puzzle-piece icon → pin). Reload any tab that already has a video open.
+
+Don't move or delete that folder, because Chrome loads CrispView from it.
+
+To update or repair, run the installer from a newer (or the same) zip. It finds the existing install and offers **Update** (or **Repair** for the same version), plus **Uninstall**. It always reuses the same folder, so Chrome keeps your settings: click ↻ on the CrispView card in `chrome://extensions` afterwards.
+
+**Uninstall:** use **Settings → Apps → CrispView (Chrome extension) → Uninstall**, *Uninstall CrispView.cmd* in the install folder, or the installer menu. Afterwards, open `chrome://extensions` and click **Remove** on CrispView (the installer shows these steps).
+
+**Manual install (any OS):**
 1. Download `crispview-<version>.zip` from [Releases](https://github.com/jpmb0816/crispview/releases/latest) and unzip it to a folder you'll keep.
 2. Open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and select that folder.
 
@@ -80,7 +94,7 @@ The extension isn't in the Chrome Web Store yet. Load it unpacked.
 
 **Requirements:** Chrome 121 or newer (or Edge and other Chromium browsers), with hardware acceleration on (Settings → System → *Use graphics acceleration when available*). A dedicated GPU is recommended for modes A to C+A; integrated GPUs should use **Fast**.
 
-**Update:** from a release, unzip the new version over the old folder; from source, run `git pull`, then `npm run build`, then click ↻ on the extension card in `chrome://extensions`. Already-open tabs need a reload.
+**Update:** with the installer, see above; with a manual install, unzip the new version over the old folder; from source, run `git pull`, then `npm run build`, then click ↻ on the extension card in `chrome://extensions`. Already-open tabs need a reload.
 
 ## How to use
 1. Play a video on any site.
@@ -159,7 +173,7 @@ All modes start with Anime4K's Clamp Highlights pass, which prevents bright ring
 npm install
 npm run build      # bundle src/ into dist/
 npm run watch      # rebuild on change
-npm run package    # dist/ → release/crispview-<version>.zip (Chrome Web Store upload)
+npm run package    # dist/ → release/crispview-<version>.zip (store upload) + CrispView-Setup-<version>.zip (Windows installer)
 ```
 **Project layout:**
 ```

@@ -16,7 +16,7 @@ const rendererOptions = { ...options, entryPoints: { renderer: 'src/content/rend
 if (watch) for (const o of [options, rendererOptions]) await (await esbuild.context(o)).watch();
 else await Promise.all([esbuild.build(options), esbuild.build(rendererOptions)]);
 
-// --zip: Chrome Web Store upload package (dist/ contents at the zip root).
+// --zip: Chrome Web Store upload package (dist/ contents at the zip root) and the Windows installer package.
 if (process.argv.includes('--zip')) {
   const { readFileSync } = await import('node:fs');
   const { zipDir } = await import('./tools/zip.mjs');
@@ -25,4 +25,13 @@ if (process.argv.includes('--zip')) {
   const out = `release/crispview-${version}.zip`;
   zipDir('dist', out);
   console.log(`packaged ${out}`);
+  // Windows installer package: installer scripts at the root, the built extension in extension/.
+  const stage = 'release/setup';
+  rmSync(stage, { recursive: true, force: true });
+  cpSync('installer', stage, { recursive: true });
+  cpSync('dist', `${stage}/extension`, { recursive: true });
+  const setup = `release/CrispView-Setup-${version}.zip`;
+  zipDir(stage, setup);
+  rmSync(stage, { recursive: true, force: true });
+  console.log(`packaged ${setup}`);
 }

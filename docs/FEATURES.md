@@ -167,3 +167,13 @@ Build with `npm run build`, then load `dist/` in `chrome://extensions` → Devel
 - `npm run package` writes `release/crispview-<version>.zip` using `tools/zip.mjs`, a dependency-free deflate zip writer (GNU tar can't write zip files).
 - Releases: tag `v<version>` and attach the zip to a GitHub release (`gh release create`). Unzip and Load unpacked to install without building.
 - Listing text and permission justifications: `docs/STORE.md`. Privacy policy: `docs/PRIVACY.md`.
+
+## Windows installer (added 2026-12-23)
+`installer/installer.ps1`, started by `installer/Install CrispView.cmd`. `npm run package` builds `release/CrispView-Setup-<version>.zip` with the installer at the root and `dist/` in `extension/`.
+- Installs per user, with no admin rights, to `%LOCALAPPDATA%\Programs\CrispView\extension`. The folder is always the same, so the unpacked extension keeps its ID and Chrome keeps the user's settings across updates.
+- Detects an existing install from the uninstall registry key and the installed `manifest.json`, then shows a menu: Install, Update (newer zip), Repair (same version), install older version, or Uninstall. Run from the install folder, it offers Uninstall and the setup guide.
+- Copies to `extension.new` first and then swaps it in, so a failed copy never leaves a broken install. It checks the installed manifest afterwards.
+- Registers `HKCU\...\Uninstall\CrispView`, so CrispView appears in Settings → Apps. It also writes `Uninstall CrispView.cmd` and copies `installer.ps1` into the install folder.
+- After installing, it copies the folder path to the clipboard, prints the Developer mode → Load unpacked steps, and offers to open `chrome://extensions` (Chrome, or Edge if Chrome is missing). After an update or repair, it says to click reload on the card instead.
+- Uninstall removes only its own files and the registry key, then explains how to remove the extension in `chrome://extensions`.
+- Parameters for scripts and tests: `-Action Install|Update|Repair|Uninstall|Guide`, `-Yes` (no prompts and no browser), `-InstallDir`.
