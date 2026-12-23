@@ -61,19 +61,25 @@ Make your own comparison from any video (needs ffmpeg with libplacebo and a Vulk
 ## Install
 The extension isn't in the Chrome Web Store yet, so Chrome loads it as an "unpacked" extension from a folder on your PC.
 
-**Windows installer (recommended):**
-1. Download `CrispView-Setup-<version>.zip` from [Releases](https://github.com/jpmb0816/crispview/releases/latest).
-2. Right-click it → **Extract All**, then open the extracted folder and double-click **Install CrispView.cmd**. If Windows shows a SmartScreen warning, click **More info → Run anyway**. Admin rights aren't needed.
-3. Pick **Install**. The installer copies the extension to `%LOCALAPPDATA%\Programs\CrispView\extension`, copies that path to your clipboard, and offers to open `chrome://extensions`.
-4. In Chrome, turn on **Developer mode** (top right) and click **Load unpacked**.
-5. In the folder picker, click the address bar, paste the path with Ctrl+V, press Enter, then click **Select Folder**.
-6. Pin CrispView (puzzle-piece icon → pin). Reload any tab that already has a video open.
+Each [release](https://github.com/jpmb0816/crispview/releases/latest) has two downloads:
+
+| File | For |
+|---|---|
+| `CrispView-Setup-<version>.exe` | Windows installer (recommended). Install, update, repair, uninstall. |
+| `crispview-<version>.zip` | The plain extension for a manual "Load unpacked" install (any OS, and the Chrome Web Store upload). |
+
+**Windows installer:**
+1. Run `CrispView-Setup-<version>.exe`. Admin rights aren't needed. The installer isn't code-signed, so if SmartScreen warns you, click **More info → Run anyway**.
+2. It installs the extension to `%LOCALAPPDATA%\Programs\CrispView\extension`. On the last page it copies that path to your clipboard and has an **Open Chrome extensions** button.
+3. In Chrome, turn on **Developer mode** (top right) and click **Load unpacked**.
+4. In the folder picker, click the address bar, paste the path with Ctrl+V, press Enter, then click **Select Folder**.
+5. Pin CrispView (puzzle-piece icon → pin). Reload any tab that already has a video open.
 
 Don't move or delete that folder, because Chrome loads CrispView from it.
 
-To update or repair, run the installer from a newer (or the same) zip. It finds the existing install and offers **Update** (or **Repair** for the same version), plus **Uninstall**. It always reuses the same folder, so Chrome keeps your settings: click ↻ on the CrispView card in `chrome://extensions` afterwards.
+To update or repair, run a newer (or the same) setup .exe. It detects the installed version and offers **Update**, or for the same version **Repair** or **Uninstall**. It always reuses the same folder, so Chrome keeps your settings: click ↻ on the CrispView card in `chrome://extensions` afterwards.
 
-**Uninstall:** use **Settings → Apps → CrispView (Chrome extension) → Uninstall**, *Uninstall CrispView.cmd* in the install folder, or the installer menu. Afterwards, open `chrome://extensions` and click **Remove** on CrispView (the installer shows these steps).
+**Uninstall:** use **Settings → Apps → CrispView (Chrome extension) → Uninstall**. When it finishes, it explains how to remove CrispView in `chrome://extensions` (click **Remove**) and offers to open that page.
 
 **Manual install (any OS):**
 1. Download `crispview-<version>.zip` from [Releases](https://github.com/jpmb0816/crispview/releases/latest) and unzip it to a folder you'll keep.
@@ -173,7 +179,7 @@ All modes start with Anime4K's Clamp Highlights pass, which prevents bright ring
 npm install
 npm run build      # bundle src/ into dist/
 npm run watch      # rebuild on change
-npm run package    # dist/ → release/crispview-<version>.zip (store upload) + CrispView-Setup-<version>.zip (Windows installer)
+npm run package    # dist/ → release/crispview-<version>.zip (store upload) + CrispView-Setup-<version>.exe (Windows installer, needs Inno Setup 6)
 ```
 **Project layout:**
 ```

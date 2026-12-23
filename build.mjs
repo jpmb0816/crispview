@@ -16,7 +16,7 @@ const rendererOptions = { ...options, entryPoints: { renderer: 'src/content/rend
 if (watch) for (const o of [options, rendererOptions]) await (await esbuild.context(o)).watch();
 else await Promise.all([esbuild.build(options), esbuild.build(rendererOptions)]);
 
-// --zip: Chrome Web Store upload package (dist/ contents at the zip root) and the Windows installer package.
+// --zip: Chrome Web Store upload package (dist/ contents at the zip root) and the Windows .exe installer.
 if (process.argv.includes('--zip')) {
   const { readFileSync } = await import('node:fs');
   const { zipDir } = await import('./tools/zip.mjs');
@@ -25,13 +25,15 @@ if (process.argv.includes('--zip')) {
   const out = `release/crispview-${version}.zip`;
   zipDir('dist', out);
   console.log(`packaged ${out}`);
-  // Windows installer package: installer scripts at the root, the built extension in extension/.
-  const stage = 'release/setup';
-  rmSync(stage, { recursive: true, force: true });
-  cpSync('installer', stage, { recursive: true });
-  cpSync('dist', `${stage}/extension`, { recursive: true });
-  const setup = `release/CrispView-Setup-${version}.zip`;
-  zipDir(stage, setup);
-  rmSync(stage, { recursive: true, force: true });
-  console.log(`packaged ${setup}`);
+  // Windows installer (Inno Setup 6): release/CrispView-Setup-<version>.exe. Set ISCC if it isn't in a default folder.
+  const { existsSync } = await import('node:fs');
+  const { execFileSync } = await import('node:child_process');
+  const { resolve } = await import('node:path');
+  const iscc = [process.env.ISCC, `${process.env.LOCALAPPDATA}/Programs/Inno Setup 6/ISCC.exe`,
+    `${process.env['ProgramFiles(x86)']}/Inno Setup 6/ISCC.exe`, `${process.env.ProgramFiles}/Inno Setup 6/ISCC.exe`].find((p) => p && existsSync(p));
+  if (!iscc) console.warn('Inno Setup 6 not found: skipped the .exe installer (install it or set ISCC).');
+  else {
+    execFileSync(iscc, ['/Q', `/DAppVersion=${version}`, `/DSrcDir=${resolve('dist')}`, `/O${resolve('release')}`, 'installer/crispview.iss'], { stdio: 'inherit' });
+    console.log(`packaged release/CrispView-Setup-${version}.exe`);
+  }
 }
