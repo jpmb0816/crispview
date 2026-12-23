@@ -1,6 +1,6 @@
 # CrispView
 
-**Sharper video on any website.** CrispView is a Chrome extension that upscales any `<video>` in real time on your own GPU. Click ✦ in the player and the picture becomes sharper and cleaner. Nothing is uploaded and nothing is tracked.
+**Sharper video on any website.** CrispView is a browser extension for Chrome, Edge, Brave, Opera, Vivaldi and other Chromium browsers. It upscales any `<video>` in real time on your own GPU. Click ✦ in the player and the picture becomes sharper and cleaner. Nothing is uploaded and nothing is tracked.
 
 > **Powered by [Anime4K](https://github.com/bloc97/Anime4K)** by bloc97 (MIT), the open-source neural upscaler, and its WebGPU port [anime4k-webgpu](https://github.com/Anime4KWebBoost/Anime4K-WebGPU). It works best on anime, cartoons and other line art; see [Scope and limitations](#scope-and-limitations).
 
@@ -59,31 +59,31 @@ Make your own comparison from any video (needs ffmpeg with libplacebo and a Vulk
 | ![](docs/images/popup-videos.png) | ![](docs/images/popup-settings.png) |
 
 ## Install
-The extension isn't in the Chrome Web Store yet, so Chrome loads it as an "unpacked" extension from a folder on your PC.
+The extension isn't in any extension store yet, so your browser loads it as an "unpacked" extension from a folder on your PC. This works in any Chromium browser that supports **Load unpacked**: Chrome, Edge, Brave, Opera, Vivaldi and others. You can add it to several browsers from the same folder.
 
 Each [release](https://github.com/jpmb0816/crispview/releases/latest) has two downloads:
 
 | File | For |
 |---|---|
 | `CrispView-Setup-<version>.exe` | Windows installer (recommended). Install, update, repair, uninstall. |
-| `crispview-<version>.zip` | The plain extension for a manual "Load unpacked" install (any OS, and the Chrome Web Store upload). |
+| `crispview-<version>.zip` | The plain extension for a manual "Load unpacked" install (any OS and any Chromium browser, and the store upload). |
 
 **Windows installer:**
 1. Run `CrispView-Setup-<version>.exe`. Admin rights aren't needed. The installer isn't code-signed, so if SmartScreen warns you, click **More info → Run anyway**.
-2. It installs the extension to `%LOCALAPPDATA%\Programs\CrispView\extension`. On the last page it copies that path to your clipboard and has an **Open Chrome extensions** button.
-3. In Chrome, turn on **Developer mode** (top right) and click **Load unpacked**.
+2. It installs the extension to `%LOCALAPPDATA%\Programs\CrispView\extension`. On the last page it copies that path to your clipboard and has an **Open extensions page** button, which opens your default browser if it's Chromium-based.
+3. On the extensions page (`chrome://extensions`, `edge://extensions`, `brave://extensions`, `opera://extensions`, `vivaldi://extensions`), turn on **Developer mode** and click **Load unpacked**.
 4. In the folder picker, click the address bar, paste the path with Ctrl+V, press Enter, then click **Select Folder**.
 5. Pin CrispView (puzzle-piece icon → pin). Reload any tab that already has a video open.
 
-Don't move or delete that folder, because Chrome loads CrispView from it.
+Don't move or delete that folder, because the browser loads CrispView from it.
 
-To update or repair, run a newer (or the same) setup .exe. It detects the installed version and offers **Update**, or for the same version **Repair** or **Uninstall**. It always reuses the same folder, so Chrome keeps your settings: click ↻ on the CrispView card in `chrome://extensions` afterwards.
+To update or repair, run a newer (or the same) setup .exe. It detects the installed version and offers **Update**, or for the same version **Repair** or **Uninstall**. It always reuses the same folder, so the browser keeps your settings: click ↻ on the CrispView card on the extensions page afterwards.
 
-**Uninstall:** use **Settings → Apps → CrispView (Chrome extension) → Uninstall**. When it finishes, it explains how to remove CrispView in `chrome://extensions` (click **Remove**) and offers to open that page.
+**Uninstall:** use **Settings → Apps → CrispView (browser extension) → Uninstall**. When it finishes, it explains how to remove CrispView on each browser's extensions page (click **Remove**) and offers to open that page.
 
 **Manual install (any OS):**
 1. Download `crispview-<version>.zip` from [Releases](https://github.com/jpmb0816/crispview/releases/latest) and unzip it to a folder you'll keep.
-2. Open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and select that folder.
+2. Open your browser's extensions page (for example `chrome://extensions`), turn on **Developer mode**, click **Load unpacked** and select that folder.
 
 **From source:**
 1. Install [Node.js](https://nodejs.org) 18 or newer.
@@ -98,9 +98,9 @@ To update or repair, run a newer (or the same) setup .exe. It detects the instal
 4. Click **Load unpacked** and select the `dist/` folder.
 5. Pin the extension (puzzle-piece icon → pin) so you can see the popup and the badge.
 
-**Requirements:** Chrome 121 or newer (or Edge and other Chromium browsers), with hardware acceleration on (Settings → System → *Use graphics acceleration when available*). A dedicated GPU is recommended for modes A to C+A; integrated GPUs should use **Fast**.
+**Requirements:** a Chromium browser based on Chrome 121 or newer (Chrome, Edge, Brave, Opera, Vivaldi...), with hardware acceleration on (Settings → System → *Use graphics acceleration when available*). A dedicated GPU is recommended for modes A to C+A; integrated GPUs should use **Fast**.
 
-**Update:** with the installer, see above; with a manual install, unzip the new version over the old folder; from source, run `git pull`, then `npm run build`, then click ↻ on the extension card in `chrome://extensions`. Already-open tabs need a reload.
+**Update:** with the installer, see above; with a manual install, unzip the new version over the old folder; from source, run `git pull`, then `npm run build`, then click ↻ on the extension card on the extensions page. Already-open tabs need a reload.
 
 ## How to use
 1. Play a video on any site.
@@ -243,7 +243,7 @@ Found a bug? [Open an issue](https://github.com/jpmb0816/crispview/issues/new).
 
 Please include:
 - The site URL (or the player it uses) and what you expected to happen.
-- Your Chrome version (`chrome://version`), OS and GPU.
+- Your browser and its version (`chrome://version`), OS and GPU.
 - The mode and settings you used, and the renderer and fps shown in the popup.
 - A screenshot or short recording, if it helps.
 

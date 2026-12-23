@@ -173,6 +173,10 @@ Build with `npm run build`, then load `dist/` in `chrome://extensions` → Devel
 - Installs per user, with no admin rights, to `%LOCALAPPDATA%\Programs\CrispView\extension` (`{autopf}`; the directory page is shown only on the first install). Reinstalls reuse the same folder, so the unpacked extension keeps its ID and Chrome keeps the user's settings.
 - Detects an existing install from the version in its uninstall key. A newer installer asks to update. The same version offers Yes = Repair, No = Uninstall, Cancel. An older installer offers to install anyway or uninstall. Silent mode (`/VERYSILENT`) skips the prompts.
 - Clears `{app}\extension` before copying, so files removed in a new version don't linger. It also cleans up the earlier PowerShell installer's files and registry key.
-- A custom page after installing explains Developer mode → Load unpacked (or "click reload" after an update or repair). It shows the folder path, copies it to the clipboard, and has Copy path and Open Chrome extensions buttons. If Chrome is missing, it opens Edge.
-- Appears in Settings → Apps as "CrispView (Chrome extension)". After uninstalling, it explains how to remove the extension in `chrome://extensions` and offers to open that page.
+- Works with any Chromium browser that supports Load unpacked (Chrome, Edge, Brave, Opera, Vivaldi). "Open extensions page" uses the default browser if it is Chromium-based (from the https UserChoice ProgId), otherwise the first one installed, and opens that browser's own extensions URL.
+- A custom page after installing explains Developer mode → Load unpacked (or "click reload" after an update or repair). It shows the folder path, copies it to the clipboard, and has Copy path and Open Chrome extensions buttons. 
+- Appears in Settings → Apps as "CrispView (browser extension)". After uninstalling, it explains how to remove the extension in `chrome://extensions` and offers to open that page.
 - `installer/crispview.ico` is built from `src/icons` (PNG-in-ICO, 16 to 128 px).
+
+## About tab: contact and links (added 2026-12-23, v0.4.0)
+- The popup's About tab has a "Contact and links" section with the GitHub repository, "Report a bug or a site" (new issue), and the developer's GitHub profile (jpmb0816). Each opens in a new tab with `chrome.tabs.create`. The links are in `LINKS` in `src/popup/popup.js`.

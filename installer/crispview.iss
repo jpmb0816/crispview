@@ -1,7 +1,7 @@
 ; CrispView Windows installer (Inno Setup 6). Built by `npm run package`:
 ;   ISCC /DAppVersion=<ver> /DSrcDir=<abs dist> /O<abs release> installer\crispview.iss
 ; Installs per user (no admin) to %LOCALAPPDATA%\Programs\CrispView\extension. The folder never changes,
-; so Chrome keeps the same unpacked-extension ID and the user's settings across updates.
+; so the browser keeps the same unpacked-extension ID and the user's settings across updates.
 #ifndef AppVersion
   #define AppVersion "0.0.0"
 #endif
@@ -25,7 +25,7 @@ PrivilegesRequired=lowest
 OutputBaseFilename=CrispView-Setup-{#AppVersion}
 SetupIconFile=crispview.ico
 UninstallDisplayIcon={app}\crispview.ico
-UninstallDisplayName=CrispView (Chrome extension)
+UninstallDisplayName=CrispView (browser extension)
 VersionInfoVersion={#AppVersion}
 VersionInfoDescription=CrispView setup
 Compression=lzma2
@@ -66,16 +66,43 @@ begin
   Result := ExpandConstant('{app}\extension');
 end;
 
-// Chrome first, then Edge, from the App Paths registry keys.
+// Extensions page URL for a Chromium browser exe; '' if the exe isn't a known Chromium browser.
+function PageFor(Exe: string): string;
+var N: string;
+begin
+  N := Lowercase(ExtractFileName(Exe));
+  if N = 'msedge.exe' then Result := 'edge://extensions'
+  else if N = 'brave.exe' then Result := 'brave://extensions'
+  else if (N = 'opera.exe') or (N = 'launcher.exe') then Result := 'opera://extensions'
+  else if N = 'vivaldi.exe' then Result := 'vivaldi://extensions'
+  else if (N = 'chrome.exe') or (N = 'chromium.exe') then Result := 'chrome://extensions'
+  else Result := '';
+end;
+
+// The user's default browser if it is Chromium-based, else the first installed one of Chrome, Edge, Brave, Vivaldi, Opera.
 function FindBrowser(var Exe, Page: string): Boolean;
+var ProgId, Cmd: string; I, P: Integer; Names: TArrayOfString;
 begin
   Result := True;
-  Page := 'chrome://extensions';
-  if RegQueryStringValue(HKCU, 'SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\chrome.exe', '', Exe) and FileExists(Exe) then Exit;
-  if RegQueryStringValue(HKLM, 'SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\chrome.exe', '', Exe) and FileExists(Exe) then Exit;
-  Page := 'edge://extensions';
-  if RegQueryStringValue(HKCU, 'SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\msedge.exe', '', Exe) and FileExists(Exe) then Exit;
-  if RegQueryStringValue(HKLM, 'SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\msedge.exe', '', Exe) and FileExists(Exe) then Exit;
+  if RegQueryStringValue(HKCU, 'Software\Microsoft\Windows\Shell\Associations\UrlAssociations\https\UserChoice', 'ProgId', ProgId) and
+     RegQueryStringValue(HKCR, ProgId + '\shell\open\command', '', Cmd) then begin
+    Cmd := Trim(Cmd);
+    if (Length(Cmd) > 0) and (Cmd[1] = '"') then begin
+      Delete(Cmd, 1, 1);
+      P := Pos('"', Cmd);
+    end else
+      P := Pos(' ', Cmd);
+    if P > 0 then Exe := Copy(Cmd, 1, P - 1) else Exe := Cmd;
+    Page := PageFor(Exe);
+    if (Page <> '') and FileExists(Exe) then Exit;
+  end;
+  SetArrayLength(Names, 5);
+  Names[0] := 'chrome.exe'; Names[1] := 'msedge.exe'; Names[2] := 'brave.exe'; Names[3] := 'vivaldi.exe'; Names[4] := 'opera.exe';
+  for I := 0 to GetArrayLength(Names) - 1 do begin
+    Page := PageFor(Names[I]);
+    if RegQueryStringValue(HKCU, 'SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\' + Names[I], '', Exe) and FileExists(Exe) then Exit;
+    if RegQueryStringValue(HKLM, 'SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\' + Names[I], '', Exe) and FileExists(Exe) then Exit;
+  end;
   Result := False;
 end;
 
@@ -85,7 +112,7 @@ begin
   if FindBrowser(Exe, Page) then
     ShellExec('', Exe, Page, '', SW_SHOWNORMAL, ewNoWait, Code)
   else
-    MsgBox('Chrome was not found. Open chrome://extensions in your browser.', mbInformation, MB_OK);
+    MsgBox('No Chromium browser was found. Open your browser''s extensions page (for example chrome://extensions or edge://extensions).', mbInformation, MB_OK);
 end;
 
 procedure CopyPath();
@@ -134,7 +161,7 @@ begin
     Mode := 'update';
     if not WizardSilent then
       Result := MsgBox('CrispView ' + InstalledVer + ' is installed.' + CRLF + CRLF +
-        'Update it to {#AppVersion}? Your settings in Chrome are kept.', mbConfirmation, MB_OKCANCEL) = IDOK;
+        'Update it to {#AppVersion}? Your settings in the browser are kept.', mbConfirmation, MB_OKCANCEL) = IDOK;
     Exit;
   end;
   if Cmp = 0 then Mode := 'repair' else Mode := 'downgrade';
@@ -153,7 +180,7 @@ end;
 
 procedure InitializeWizard();
 begin
-  GuidePage := CreateCustomPage(wpInstalling, 'Add CrispView to Chrome', 'One more step in your browser.');
+  GuidePage := CreateCustomPage(wpInstalling, 'Add CrispView to your browser', 'Chrome, Edge, Brave, Opera, Vivaldi or another Chromium browser.');
   GuideText := TNewStaticText.Create(GuidePage);
   GuideText.Parent := GuidePage.Surface;
   GuideText.WordWrap := True;
@@ -170,7 +197,7 @@ begin
   CopyBtn.OnClick := @CopyClick;
   OpenBtn := TNewButton.Create(GuidePage);
   OpenBtn.Parent := GuidePage.Surface;
-  OpenBtn.Caption := 'Open Chrome extensions';
+  OpenBtn.Caption := 'Open extensions page';
   OpenBtn.Width := ScaleX(170);
   OpenBtn.Height := ScaleY(26);
   OpenBtn.Left := CopyBtn.Width + ScaleX(8);
@@ -183,16 +210,16 @@ begin
   if CurPageID <> GuidePage.ID then Exit;
   if Mode = 'install' then
     GuideText.Caption :=
-      '1. Click "Open Chrome extensions" below (or go to chrome://extensions).' + CRLF +
-      '2. Turn on "Developer mode" (top right).' + CRLF +
+      '1. Click "Open extensions page" below (or go to chrome://extensions, edge://extensions, brave://extensions...).' + CRLF +
+      '2. Turn on "Developer mode" (top right; on the left in Edge).' + CRLF +
       '3. Click "Load unpacked".' + CRLF +
       '4. In the folder picker, click the address bar, paste the path below (Ctrl+V, it is already copied), press Enter, then click "Select Folder".' + CRLF +
       '5. Pin CrispView: puzzle-piece icon > pin. Reload tabs that already have a video.' + CRLF + CRLF +
-      'Keep this folder: Chrome loads CrispView from it.'
+      'Keep this folder: the browser loads CrispView from it. Repeat these steps in each browser you want to use.'
   else
     GuideText.Caption :=
-      '1. Click "Open Chrome extensions" below (or go to chrome://extensions).' + CRLF +
-      '2. Click the reload arrow on the CrispView card (or restart Chrome).' + CRLF +
+      '1. Click "Open extensions page" below.' + CRLF +
+      '2. Click the reload arrow on the CrispView card (or restart the browser).' + CRLF +
       '3. Reload tabs that already have a video. Your settings are kept.' + CRLF + CRLF +
       'If CrispView is not listed, turn on "Developer mode", click "Load unpacked" and paste this folder (already copied):';
   PathEdit.Text := ExtensionDir();
@@ -212,8 +239,8 @@ procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
 begin
   if (CurUninstallStep = usPostUninstall) and not UninstallSilent then
     if MsgBox('CrispView files were removed.' + CRLF + CRLF +
-      'Last step, remove it from Chrome:' + CRLF +
-      '1. Open chrome://extensions (Edge: edge://extensions).' + CRLF +
+      'Last step, remove it from your browser (each one you added it to):' + CRLF +
+      '1. Open the extensions page (chrome://extensions, edge://extensions, brave://extensions...).' + CRLF +
       '2. Find CrispView (it may show an error now that its folder is gone).' + CRLF +
       '3. Click "Remove" and confirm.' + CRLF +
       '4. Optional: turn off "Developer mode" if you use no other unpacked extensions.' + CRLF + CRLF +

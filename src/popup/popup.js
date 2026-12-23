@@ -102,13 +102,22 @@ function SettingsView() {
   ]);
 }
 
+const REPO = 'https://github.com/jpmb0816/crispview';
+const LINKS = [
+  ['GitHub repository', 'Source code, releases and the guide.', REPO],
+  ['Report a bug or a site', "Open an issue, also for sites that don't work.", `${REPO}/issues/new`],
+  ['Developer', 'jpmb0816 on GitHub.', 'https://github.com/jpmb0816'],
+];
+
 function AboutView() {
   const gpu = !!navigator.gpu;
   const gl2 = !!document.createElement('canvas').getContext('webgl2');
   return el('div', { class: 'about' }, [
-    Row({ title: 'WebGPU', desc: gpu ? 'Available' : 'Not available. Enable hardware acceleration in Chrome settings.', control: Badge(gpu ? 'OK' : 'Missing', gpu ? 'ok' : 'danger') }),
+    Row({ title: 'WebGPU', desc: gpu ? 'Available' : 'Not available. Turn on hardware acceleration in your browser settings.', control: Badge(gpu ? 'OK' : 'Missing', gpu ? 'ok' : 'danger') }),
     Row({ title: 'WebGL2 (fallback)', desc: gl2 ? 'Available' : 'Not available.', control: Badge(gl2 ? 'OK' : 'Missing', gl2 ? 'ok' : 'danger') }),
     Row({ title: 'Version', control: el('span', { class: 'muted', text: chrome.runtime.getManifest().version }) }),
+    el('h3', { class: 'about-heading', text: 'Contact and links' }),
+    ...LINKS.map(([title, desc, url]) => Row({ title, desc, control: IconButton({ name: 'external', label: `Open ${title}`, onClick: () => chrome.tabs.create({ url }) }) })),
     el('p', { class: 'muted small', text: 'Click ✦ in the video player, or use the switches on the Videos tab. Cross-origin videos served without CORS cannot be upscaled by the browser.' }),
     el('p', { class: 'muted small', text: 'Powered by Anime4K by bloc97 (MIT) · anime4k-webgpu by Anime4KWebBoost (MIT) · Icons by Lucide (ISC).' }),
   ]);

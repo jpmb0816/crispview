@@ -78,3 +78,4 @@ button, input { font: inherit; color: inherit; }
 .video-controls { display: flex; gap: 6px; align-items: center; margin-top: 6px; }
 .select { flex: 1; min-width: 0; height: 26px; padding: 0 6px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); color: inherit; font: inherit; font-size: 12px; }
 .icon-btn.active { color: var(--accent); }
+.about-heading { margin: 12px 0 4px; font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
