@@ -6,6 +6,7 @@ export const MSG = Object.freeze({
   SET_MODE: 'a4k:mode', // popup -> content {id, mode} per-video override ('' = global)
   COMMAND: 'a4k:command', // content -> background {command} in-page shortcut fallback
   COMPARE: 'a4k:compare', // popup/background -> content {id} toggle split view
+  LOG: 'a4k:log', // content/popup -> background {entry} append to the error log
 });
 
 // Anime4K presets from anime4k-webgpu. Add a mode here + in content/renderer.js PRESETS.

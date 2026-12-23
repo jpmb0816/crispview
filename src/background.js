@@ -2,6 +2,25 @@
 // handles the keys itself instead of the page.
 import { MSG, MODES, SHORTCUTS } from './shared/constants.js';
 import { getSettings, setSettings } from './shared/settings.js';
+import { LOG_KEY, LOG_MAX, cleanEntry, readLog } from './shared/log.js';
+
+// Error log writer: serialized so concurrent frames can't overwrite each other's entries.
+let logQueue = Promise.resolve();
+function appendLog(raw) {
+  const entry = cleanEntry(raw);
+  if (!entry) return;
+  logQueue = logQueue.then(async () => {
+    const list = await readLog();
+    // Collapse repeats of the same message (e.g. a failing auto-upscale on every video).
+    if (list[0]?.message === entry.message && list[0].host === entry.host) list[0] = { ...list[0], t: entry.t, n: (list[0].n || 1) + 1 };
+    else list.unshift(entry);
+    await chrome.storage.local.set({ [LOG_KEY]: list.slice(0, LOG_MAX) });
+  }).catch(() => {});
+}
+chrome.runtime.onMessage.addListener((msg, sender) => {
+  if (sender.id === chrome.runtime.id && msg?.type === MSG.LOG) appendLog(msg.entry);
+});
+self.addEventListener('unhandledrejection', (e) => appendLog({ source: 'background', message: String(e.reason?.message || e.reason) }));
 
 // Every video in every frame of the tab, as listed by the content scripts.
 async function listVideos(tabId) {

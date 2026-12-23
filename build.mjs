@@ -12,7 +12,9 @@ const options = {
   entryPoints: { content: 'src/content/index.js', 'popup/popup': 'src/popup/popup.js', background: 'src/background.js' },
   outdir: 'dist', bundle: true, format: 'iife', target: 'chrome121', minify: !watch, legalComments: 'linked', logLevel: 'info', loader: { '.glsl': 'text', '.css': 'text' },
 };
-const rendererOptions = { ...options, entryPoints: { renderer: 'src/content/renderer.js' }, format: 'esm' };
+// Renderer core + one self-contained file per backend (loaded lazily via chrome.runtime.getURL: modules
+// served from a dynamic extension URL can't import relative chunks).
+const rendererOptions = { ...options, entryPoints: { renderer: 'src/content/renderer.js', webgpu: 'src/content/webgpu.js', webgl: 'src/content/webgl.js' }, format: 'esm' };
 if (watch) for (const o of [options, rendererOptions]) await (await esbuild.context(o)).watch();
 else await Promise.all([esbuild.build(options), esbuild.build(rendererOptions)]);
 

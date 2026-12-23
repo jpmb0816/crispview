@@ -180,3 +180,10 @@ Build with `npm run build`, then load `dist/` in `chrome://extensions` → Devel
 
 ## About tab: contact and links (added 2026-12-23, v0.4.0)
 - The popup's About tab has a "Contact and links" section with the GitHub repository, "Report a bug or a site" (new issue), and the developer's GitHub profile (jpmb0816). Each opens in a new tab with `chrome.tabs.create`. The links are in `LINKS` in `src/popup/popup.js`.
+
+## Fast popup, lazy backends, error log (added 2026-12-23)
+- The popup draws its tabs at once and shows a spinner while it scans the page. The frame scan gives up after 2.5 s; then it shows the top frame only and says the list may be partial. Restricted pages and pages that don't answer show the reason. Scans never overlap, and the live refresh pauses while the popup is hidden.
+- Turning a video on loads only what it needs: `renderer.js` (1 KB), then `webgpu.js` (3.3 MB) or `webgl.js` (0.7 MB). Each is its own file loaded with `chrome.runtime.getURL` (a module from a dynamic extension URL can't import relative chunks). While it starts, the popup and the in-player button show the step (Loading renderer, Loading WebGPU shaders, Starting GPU, Compiling shaders).
+- Integrated GPUs and APUs: if the high-performance adapter is null, it asks for the default one. A software adapter counts as no WebGPU. The first WebGPU frame runs inside error scopes, so validation or out-of-memory errors fall back to WebGL2 on a fresh canvas (in Auto) instead of showing a black overlay.
+- The content script finds videos with a live `getElementsByTagName`. The full walk for shadow roots runs at most every 5 s.
+- Logs tab: renderer failures, WebGPU→WebGL2 fallbacks, dropped-frame shutoffs, scan and popup errors. Each shows its time, source and site, and repeats are counted (×n). Copy and Clear buttons. Stored in `chrome.storage.local` (`a4kLog`, newest 60). The background worker is the only writer and validates each entry (`src/shared/log.js`). The About tab checks the GPU only when it opens, and shows the adapter's vendor and architecture.

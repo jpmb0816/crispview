@@ -3,9 +3,10 @@ import { findPlayer } from './players.js';
 import { el } from '../shared/dom.js';
 import { icon } from '../shared/icons.js';
 import { DOWNGRADE } from '../shared/constants.js';
+import { logError } from '../shared/log.js';
 import { canFullscreenHere, enterViaParent, exitViaParent } from './fullscreen.js';
 
-// Renderer (~3 MB of shaders) is loaded only when the user turns upscaling on.
+// Renderer is loaded only when the user turns upscaling on; it then loads just the backend it uses.
 let rendererModule = null;
 const loadRenderer = () => (rendererModule ??= import(chrome.runtime.getURL('renderer.js')).catch((e) => { rendererModule = null; throw e; }));
 
@@ -52,6 +53,7 @@ export class VideoController {
       backend: this.renderer?.backend || '',
       fps: this.renderer?.stats().fps ?? 0,
       notice: this.notice,
+      stage: this.state === STATE.STARTING ? this.stage || 'Loading…' : '',
     };
   }
 
@@ -67,19 +69,42 @@ export class VideoController {
     if (this.state === STATE.ON || this.state === STATE.STARTING) return;
     this.mode = mode;
     this.setState(STATE.STARTING);
-    this.canvas ??= el('canvas', { class: 'a4k-canvas', attrs: { 'aria-hidden': 'true' } });
-    this.video.after(this.canvas);
+    this.newCanvas();
     if (this.video.controls) this.attachHover();
-    this.layout();
+    const stage = (text) => { this.stage = text; this.syncButton(); this.onChange(); };
     try {
+      stage('Loading renderer…');
       const { startRenderer } = await loadRenderer();
-      this.renderer = await startRenderer({ video: this.video, canvas: this.canvas, mode, backend: this.cfg().backend, target: () => this.targetSize(), onError: (e) => this.disable(friendlyError(e)) });
-      if (this.state !== STATE.STARTING) return this.renderer.stop(); // disabled while starting
+      if (this.state !== STATE.STARTING) return;
+      const r = await startRenderer({
+        video: this.video, canvas: this.canvas, mode, backend: this.cfg().backend, target: () => this.targetSize(),
+        onStage: stage, newCanvas: () => this.newCanvas(),
+        onError: (e) => { this.fail(e, 'runtime'); },
+      });
+      if (this.state !== STATE.STARTING) return r.stop(); // disabled while starting
+      this.renderer = r;
+      if (r.fallback) { this.notice = 'WebGPU failed, using WebGL2. See Logs.'; logError('renderer', `WebGPU fell back to WebGL2: ${r.fallback}`); }
+      this.stage = '';
       this.setState(STATE.ON);
       this.watchPerf();
     } catch (e) {
-      this.disable(friendlyError(e));
+      this.fail(e, 'start');
     }
+  }
+
+  // Fresh overlay canvas (a canvas can't switch context type, e.g. WebGPU -> WebGL2).
+  newCanvas() {
+    this.canvas?.remove();
+    this.canvas = el('canvas', { class: 'a4k-canvas', attrs: { 'aria-hidden': 'true' } });
+    this.video.after(this.canvas);
+    this.layout();
+    return this.canvas;
+  }
+
+  fail(e, phase) {
+    const msg = friendlyError(e);
+    logError('renderer', `${phase} (${this.mode}, ${this.renderer?.backend || this.cfg().backend}): ${e?.name && e.name !== 'Error' ? `${e.name}: ` : ''}${String(e?.message || e).slice(0, 300)}`);
+    this.disable(msg);
   }
 
   disable(error = '') {
@@ -90,6 +115,7 @@ export class VideoController {
     this.renderer = null;
     this.canvas?.remove();
     this.canvas = null; // a canvas cannot switch back from a webgpu context reliably; make a fresh one next time
+    this.stage = '';
     this.setState(error ? STATE.ERROR : STATE.OFF, error);
   }
 
@@ -111,7 +137,7 @@ export class VideoController {
       const next = DOWNGRADE[this.mode];
       this.disable();
       if (next) { this.notice = `Frames were dropping: switched to mode ${next}.`; this.enable(next); }
-      else this.disable('Turned off: the GPU could not keep up (dropped frames).');
+      else { logError('perf', `Turned off on ${location.hostname}: too many dropped frames.`); this.disable('Turned off: the GPU could not keep up (dropped frames).'); }
     }, 2000);
   }
 
@@ -286,7 +312,7 @@ export class VideoController {
   syncButton() {
     const b = this.button;
     if (!b) return;
-    const label = { on: 'CrispView: on (click to turn off)', starting: 'CrispView: starting…', error: `CrispView: ${this.error}`, off: 'CrispView: off (click to upscale)' }[this.state];
+    const label = { on: 'CrispView: on (click to turn off)', starting: `CrispView: ${this.stage || 'starting…'}`, error: `CrispView: ${this.error}`, off: 'CrispView: off (click to upscale)' }[this.state];
     b.dataset.state = this.state;
     b.setAttribute('aria-pressed', String(this.state === STATE.ON));
     b.setAttribute('aria-label', label);

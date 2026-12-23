@@ -103,7 +103,7 @@ function compile(gl, fs) {
   return prog;
 }
 
-import { outputSize } from './renderer.js';
+import { outputSize } from './size.js';
 
 export function startWebGL({ video, canvas, mode, target }) {
   const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, premultipliedAlpha: false, powerPreference: 'high-performance' });

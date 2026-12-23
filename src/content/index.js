@@ -4,6 +4,7 @@ import cssText from './content.css';
 import { initFullscreenRelay } from './fullscreen.js';
 import { MSG, MIN_VIDEO_SIZE, MODES, SHORTCUTS } from '../shared/constants.js';
 import { getSettings, onSettingsChange } from '../shared/settings.js';
+import { logError } from '../shared/log.js';
 
 const controllers = new Map(); // video -> VideoController
 let settings = null;
@@ -27,19 +28,26 @@ const topHost = (() => {
 const autoOn = () => settings.autoSites.includes(topHost);
 
 // Web-component players keep <video> in open shadow roots: content.css doesn't reach them,
-// and the document MutationObserver doesn't see their changes.
-const shadowRoots = new WeakSet();
-let sheet = null;
-function* allVideos(root = document) {
-  yield* root.querySelectorAll('video');
-  for (const n of root.querySelectorAll('*')) {
+// and the document MutationObserver doesn't see their changes. Finding shadow roots means walking
+// every element, so that deep walk runs at most every 5 s; normal scans only check known roots.
+const shadowRoots = new Set();
+let sheet = null, lastDeep = -Infinity;
+function findShadowRoots(root) {
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT);
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) {
     const sr = n.shadowRoot;
-    if (!sr) continue;
-    if (!shadowRoots.has(sr)) {
-      shadowRoots.add(sr);
-      observer.observe(sr, { childList: true, subtree: true });
-    }
-    yield* allVideos(sr);
+    if (!sr || shadowRoots.has(sr)) continue;
+    shadowRoots.add(sr);
+    observer.observe(sr, { childList: true, subtree: true });
+    findShadowRoots(sr);
+  }
+}
+function* allVideos() {
+  yield* document.getElementsByTagName('video');
+  if (performance.now() - lastDeep > 5000) { lastDeep = performance.now(); findShadowRoots(document); }
+  for (const sr of shadowRoots) {
+    if (!sr.host.isConnected) { shadowRoots.delete(sr); continue; }
+    yield* sr.querySelectorAll('video');
   }
 }
 function styleRoot(v) {
@@ -53,6 +61,9 @@ const isCandidate = (v) => v.isConnected && v.offsetWidth >= MIN_VIDEO_SIZE && v
 
 function scan() {
   if (!settings) return;
+  try { scanNow(); } catch (e) { logError('content', `Scan failed: ${e?.message || e}`); }
+}
+function scanNow() {
   let changed = false;
   for (const v of allVideos()) {
     if (!controllers.has(v) && isCandidate(v)) {
